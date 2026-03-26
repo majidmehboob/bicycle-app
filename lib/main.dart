@@ -1,5 +1,10 @@
+import 'package:bicycle/screens/auth/layout.dart';
+import 'package:bicycle/screens/layout.dart';
 import 'package:bicycle/widgets/scafford_second.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
+import 'core/theme.dart';
 
 void main() {
   runApp(const MyApp());
@@ -8,17 +13,12 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-
-
-        useMaterial3: true,
-      ),
+      debugShowCheckedModeBanner: !kDebugMode,
+      theme: AppTheme.appTheme,
       home: const ScaffordSecond(),
     );
   }

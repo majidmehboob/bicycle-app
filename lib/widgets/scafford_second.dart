@@ -80,12 +80,13 @@ class _ScaffordSecondState extends State<ScaffordSecond> {
               children: [
 
 
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(20),
-
-                  child:  ClipPath(
+                // ClipRRect(
+                //   borderRadius: BorderRadius.circular(20),
+                //
+                //   child:
+                  ClipPath(
                     // transform: Matrix4.skewY(0.3),
-                  clipper: CustomClipContainer(),
+                    clipper: CustomClipContainer(),
                   child:BackdropFilter(filter: ImageFilter.blur(sigmaY: 100,sigmaX: 100),
                     child: Container(
                       width: double.infinity,
@@ -143,16 +144,16 @@ class _ScaffordSecondState extends State<ScaffordSecond> {
                       //   ),
                       // ),
                     ),),
-                  )
+                  ),
 
-                ),
+                // ),
 
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     myBoxContainer(Center(child: Text("All",style: TextStyle(color: Colors.white),),),20),
                     myBoxContainer(ImageIcon(AssetImage("assets/icons/battery.png"),size: 26,color: Colors.white,),10),
-                    myBoxContainer(ImageIcon(AssetImage("assets/icons/Road.png"),size: 26,color: Colors.white,),0),
+                    myBoxContainer(ImageIcon(AssetImage("assets/icons/road.png"),size: 26,color: Colors.white,),0),
                     myBoxContainer(ImageIcon(AssetImage("assets/icons/mountain.png"),size: 26,color: Colors.white,),-10),
                     myBoxContainer(ImageIcon(AssetImage("assets/icons/helmet.png"),size: 26,color: Colors.white,),-20),
                   ],
@@ -306,12 +307,94 @@ class _ScaffordSecondState extends State<ScaffordSecond> {
 class CustomClipContainer extends CustomClipper<Path>{
   @override
   Path getClip(Size size) {
-   Path path =Path();
-   path.lineTo(0, size.height);
-   path.lineTo(size.width,size.height-45);
-   path.lineTo(size.width,0);
-   path.close();
-   return path;
+    const radius = 20.0;
+    final path = Path();
+
+    // Start slightly down for top-left curve
+    path.moveTo(0, radius);
+
+    // 🔵 Top-left corner
+    path.arcToPoint(
+      const Offset(20, 0),
+      radius: const Radius.circular(radius),
+      clockwise: true,
+    );
+
+    // ➡️ Top edge
+    path.lineTo(size.width - radius, 0);
+
+    // 🔵 Top-right corner
+    path.arcToPoint(
+      Offset(size.width, radius),
+      radius: const Radius.circular(radius),
+      clockwise: true,
+    );
+
+    // ⬇️ Right edge (before cut)
+    path.lineTo(size.width, size.height - 40 - radius);
+
+    // 🔵 Corner before slope (right side)
+    path.arcToPoint(
+      Offset(size.width - radius, size.height - 40),
+      radius: const Radius.circular(radius),
+      clockwise: true,
+    );
+
+    // 🔻 Diagonal cut (smooth start)
+    path.lineTo(radius, size.height);
+
+    // 🔵 Bottom-left corner
+    path.arcToPoint(
+      Offset(0, size.height - radius),
+      radius: const Radius.circular(radius),
+      clockwise: true,
+    );
+
+    // ⬆️ Left edge
+    path.lineTo(0, radius);
+
+    path.close();
+    return path;
+   // Path path =Path();
+   // path.lineTo(0, size.height);
+   // path.lineTo(size.width,size.height-45);
+   // path.lineTo(size.width,0);
+   // path.close();
+   // return path;
+   //  final path = Path();
+   //  const radius = 20.0;
+   //
+   //  // Start from top-left with radius
+   //  path.moveTo(0, radius);
+   //
+   //  // Top-left corner
+   //  path.quadraticBezierTo(0, 0, radius, 0);
+   //
+   //  // Top edge → top-right
+   //  path.lineTo(size.width - radius, 0);
+   //
+   //  // Top-right corner
+   //  path.quadraticBezierTo(size.width, 0, size.width, radius);
+   //
+   //  // Right edge
+   //  path.lineTo(size.width, size.height - 45 - radius);
+   //
+   //  // Bottom-right slanted corner (rounded)
+   //  path.quadraticBezierTo(
+   //    size.width,
+   //    size.height - 45,
+   //    size.width - radius,
+   //    size.height - 45 + radius,
+   //  );
+   //
+   //  // Bottom slanted line
+   //  path.lineTo(radius, size.height);
+   //
+   //  // Bottom-left corner
+   //  path.quadraticBezierTo(0, size.height, 0, size.height - radius);
+   //
+   //  path.close();
+   //  return path;
   }
   @override
   bool shouldReclip(CustomClipper<Path> oldClipper){
